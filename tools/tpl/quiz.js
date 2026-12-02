@@ -41,7 +41,7 @@ function prog(){bar.style.width=Math.round(step/TOTAL*100)+"%";cnt.textContent=s
 function renderQ(){
  var it=Q[step],h='<div class="qz-step"><p class="qz-kicker">'+esc(it.k)+'</p><h2 class="qz-q">'+esc(it.q)+'</h2><div class="qz-opts" role="radiogroup">';
  it.o.forEach(function(o,i){h+='<button type="button" role="radio" aria-checked="'+(ans[step]===i)+'" class="qz-opt'+(ans[step]===i?" is-on":"")+'" data-i="'+i+'"><span class="qz-radio" aria-hidden="true"></span>'+esc(o[0])+'</button>'});
- h+='</div><button type="button" class="qz-btn" id="qzNext"'+(ans[step]==null?" disabled":"")+'>'+(step===0?"Quero participar gratuitamente":(step===Q.length-1?"Ver meu resultado":"Continuar"))+'</button>'+FOOT+'</div>';
+ h+='</div><button type="button" class="qz-btn" id="qzNext"'+(ans[step]==null?" disabled":"")+'>'+(step===Q.length-1?"Descobrir meu resultado":"Continuar")+'</button>'+FOOT+'</div>';
  stage.innerHTML=h;prog();
  var lock=false;
  stage.querySelectorAll(".qz-opt").forEach(function(b){b.onclick=function(){

@@ -1,10 +1,13 @@
 # Quiz Masterclass Aprenda Filosofia
 
-Funil: quiz de 6 perguntas → captura (nome + WhatsApp) → resultado com filósofo-guia → PV clonada da página original → grupo do WhatsApp.
+Clone fiel da página original (HTML, CSS e scripts) com um quiz na frente.
+Fluxo: quiz de 6 perguntas → nome + WhatsApp → resultado (filósofo-guia) → página original completa → grupo do WhatsApp.
 
-- `index.html`: página final publicada (gerada).
-- `tools/`: blocos da PV original (`sections.json`), quiz (`tpl/quiz.html`, `tpl/quiz.js`) e o montador.
+- `index.html`: página publicada (gerada).
+- `wp-content/`: CSS e scripts originais do WordPress.
+- `tools/original.html`: HTML original intacto.
+- `tools/tpl/`: quiz (`quiz.html`, `quiz.js`).
 
-Para editar perguntas/textos: altere `tools/tpl/quiz.js` e rode `python3 tools/assemble.py index.html`.
+Para editar o quiz: altere `tools/tpl/quiz.js` e rode `python3 tools/build.py index.html`.
 
-Leads: Supabase, tabela `quiz_filosofia_leads` (insert-only para o público).
+Leads: Supabase, tabela `quiz_filosofia_leads` (o público só insere).

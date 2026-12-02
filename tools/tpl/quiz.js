@@ -94,9 +94,8 @@ function showResult(nome,r){
  document.getElementById("rsQuote").textContent="“"+p.lic+"”";
  document.getElementById("rsText").innerHTML=esc(p.txt)+" <strong>Na Masterclass, o Prof. Danilo Drumond explica esse ensinamento ao vivo, junto com as lições de outros cinco grandes filósofos.</strong>";
  document.getElementById("qz").hidden=true;
- document.getElementById("rs").hidden=false;document.getElementById("pv").hidden=false;
+ document.getElementById("rs").hidden=false;document.body.classList.remove("qz-on");setTimeout(function(){window.dispatchEvent(new Event("scroll"));window.dispatchEvent(new Event("resize"))},50);
  window.scrollTo(0,0);track("quiz_result",{resultado:p.nome});
- var vs=document.createElement("script");vs.src="__VTURB__";vs.async=true;document.head.appendChild(vs);
 }
 document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest('a[href*="chat.whatsapp.com"]');if(a)track("click_whatsapp")});
 renderQ();

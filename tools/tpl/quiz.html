@@ -1,0 +1,109 @@
+<section id="qz">
+<style>
+#qz,#qz *{box-sizing:border-box}
+#qz{--bg:#061321;--card:#071a2b;--opt:#10253a;--line:rgba(255,255,255,.09);--muted:#d1dce6;--accent:#55d9e8;--white:#fff;
+position:relative;isolation:isolate;overflow:hidden;overflow:clip;min-height:100vh;min-height:100svh;padding:48px 20px 56px;
+background:radial-gradient(ellipse at 75% 20%,rgba(31,111,148,.24),transparent 65%),linear-gradient(155deg,#0a2034 0%,#061321 55%,#030b15 100%);
+color:var(--white);font-family:Inter,Arial,Helvetica,sans-serif}
+#qz .qz-year{position:absolute;z-index:-1;bottom:-6%;left:50%;transform:translateX(-50%);color:transparent;-webkit-text-stroke:1px rgba(85,217,232,.065);font-size:clamp(240px,40vw,620px);font-weight:900;line-height:1;letter-spacing:-.08em;white-space:nowrap;pointer-events:none;user-select:none}
+#qz .qz-wrap{max-width:760px;margin:0 auto}
+#qz .qz-head{text-align:center;margin-bottom:28px}
+#qz .qz-eyebrow{display:inline-flex;align-items:center;gap:9px;margin:0 0 20px;padding:9px 15px;border:1px solid rgba(85,217,232,.3);border-radius:100px;background:rgba(85,217,232,.07);color:var(--accent);font-size:11px;font-weight:800;letter-spacing:1.3px;text-transform:uppercase}
+#qz .qz-dot{width:8px;height:8px;border-radius:50%;background:var(--accent);box-shadow:0 0 12px rgba(85,217,232,.55)}
+#qz h1{margin:0;font-size:clamp(34px,5vw,56px);font-weight:850;line-height:1.07;letter-spacing:-1.8px}
+#qz h1 span{display:block;color:var(--accent)}
+#qz .qz-sub{max-width:560px;margin:18px auto 0;color:var(--muted);font-size:clamp(16px,1.6vw,19px);line-height:1.6}
+#qz .qz-sub strong{color:#fff;font-weight:650}
+#qz .qz-card{background:var(--card);border:1px solid rgba(255,255,255,.04);border-radius:12px;padding:22px 16px 18px;box-shadow:0 30px 80px rgba(0,0,0,.35)}
+#qz .qz-progress{display:flex;align-items:center;gap:12px;margin:0 0 18px}
+#qz .qz-bar{flex:1;height:4px;border-radius:4px;background:rgba(255,255,255,.08);overflow:hidden}
+#qz .qz-bar i{display:block;height:100%;width:0;background:var(--accent);border-radius:4px;transition:width .4s ease}
+#qz .qz-count{color:#8ea3b6;font-size:12px;font-weight:600;white-space:nowrap}
+#qz .qz-back{background:none;border:0;color:#8ea3b6;font:inherit;font-size:12px;font-weight:600;cursor:pointer;padding:0}
+#qz .qz-back[hidden]{display:none}
+#qz .qz-step{animation:qzIn .35s ease}
+@keyframes qzIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+#qz .qz-kicker{margin:0 0 12px;text-align:center;color:var(--accent);font-size:12px;font-weight:600;letter-spacing:.3px;text-transform:uppercase}
+#qz .qz-q{margin:0 0 18px;text-align:center;font-size:clamp(18px,2.2vw,21px);font-weight:700;line-height:1.35}
+#qz .qz-opts{display:grid;gap:12px}
+#qz .qz-opt{display:flex;align-items:center;gap:12px;width:100%;min-height:52px;padding:14px 12px;border:1px solid var(--line);border-radius:8px;background:var(--opt);color:#fff;font:inherit;font-size:14px;font-weight:500;line-height:1.4;text-align:left;cursor:pointer;transition:border-color .2s,background .2s,transform .1s}
+#qz .qz-opt:hover{border-color:rgba(85,217,232,.45)}
+#qz .qz-opt:active{transform:scale(.995)}
+#qz .qz-radio{flex:0 0 18px;width:18px;height:18px;border-radius:50%;background:#8a9db0;position:relative;transition:background .2s}
+#qz .qz-opt.is-on{border-color:var(--accent);background:rgba(85,217,232,.10)}
+#qz .qz-opt.is-on .qz-radio{background:var(--accent)}
+#qz .qz-opt.is-on .qz-radio:after{content:"";position:absolute;inset:5px;border-radius:50%;background:#061321}
+#qz .qz-btn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:50px;margin:12px 0 0;padding:12px 16px;border:0;border-radius:8px;background:var(--accent);color:#061321;font:inherit;font-size:15px;font-weight:600;letter-spacing:.2px;text-transform:uppercase;text-decoration:none;cursor:pointer;transition:filter .2s,opacity .2s}
+#qz .qz-btn:hover{filter:brightness(1.06)}
+#qz .qz-btn[disabled]{opacity:.45;cursor:not-allowed}
+#qz .qz-btn svg{width:20px;height:20px;fill:currentColor}
+#qz .qz-foot{margin:14px 0 0;text-align:center;color:#c3cfdb;font-size:12px}
+#qz .qz-field{display:block;margin:0 0 12px}
+#qz .qz-field span{display:block;margin:0 0 6px;color:var(--muted);font-size:13px;font-weight:600}
+#qz .qz-field input{width:100%;height:52px;padding:0 14px;border:1px solid var(--line);border-radius:8px;background:var(--opt);color:#fff;font:inherit;font-size:16px;outline:none}
+#qz .qz-field input:focus{border-color:var(--accent)}
+#qz .qz-field input.is-err{border-color:#ff7a7a}
+#qz .qz-err{min-height:18px;margin:2px 0 0;color:#ff9b9b;font-size:13px}
+#qz .qz-lgpd{margin:10px 0 0;text-align:center;color:#8ea3b6;font-size:11.5px;line-height:1.5}
+#qz .qz-loading{padding:36px 8px;text-align:center}
+#qz .qz-spin{width:44px;height:44px;margin:0 auto 18px;border:3px solid rgba(85,217,232,.2);border-top-color:var(--accent);border-radius:50%;animation:qzSpin .9s linear infinite}
+@keyframes qzSpin{to{transform:rotate(360deg)}}
+#qz .qz-loading p{margin:0;color:var(--muted);font-size:15px}
+@media (min-width:640px){#qz{padding:64px 28px 72px}#qz .qz-card{padding:26px 24px 20px}#qz .qz-opt{padding:14px 14px;font-size:14.5px}}
+</style>
+<div class="qz-year" aria-hidden="true">2027</div>
+<div class="qz-wrap">
+  <div class="qz-head">
+    <div class="qz-eyebrow"><span class="qz-dot" aria-hidden="true"></span>Masterclass online, gratuita e ao vivo</div>
+    <h1>Um novo ano,<span>uma nova forma de pensar.</span></h1>
+    <p class="qz-sub">Responda <strong>6 perguntas rápidas</strong> e descubra qual grande filósofo pode guiar o seu 2027.</p>
+  </div>
+  <div class="qz-card">
+    <div class="qz-progress">
+      <button type="button" class="qz-back" id="qzBack" hidden>&larr; Voltar</button>
+      <div class="qz-bar"><i id="qzBar"></i></div>
+      <span class="qz-count" id="qzCount"></span>
+    </div>
+    <div id="qzStage"></div>
+  </div>
+</div>
+</section>
+
+<section id="rs" hidden>
+<style>
+#rs,#rs *{box-sizing:border-box}
+#rs{position:relative;isolation:isolate;overflow:hidden;overflow:clip;padding:36px 20px 56px;background:radial-gradient(ellipse at 20% 0%,rgba(31,111,148,.28),transparent 60%),linear-gradient(180deg,#0a2034 0%,#061321 100%);color:#fff;font-family:Inter,Arial,Helvetica,sans-serif}
+#rs .rs-wrap{max-width:1000px;margin:0 auto;display:grid;gap:22px;align-items:center}
+#rs .rs-photo{position:relative;max-width:190px;width:100%;margin:0 auto;aspect-ratio:4/5;border-radius:16px;overflow:hidden;border:1px solid rgba(85,217,232,.25);background:#0b2236;box-shadow:0 30px 80px rgba(0,0,0,.4)}
+#rs .rs-photo img{width:100%;height:100%;object-fit:cover;display:block}
+#rs .rs-tag{position:absolute;left:12px;bottom:12px;padding:6px 12px;border-radius:100px;background:rgba(6,19,33,.85);color:#55d9e8;font-size:11px;font-weight:800;letter-spacing:1.2px;text-transform:uppercase}
+#rs .rs-eyebrow{display:inline-flex;align-items:center;gap:9px;margin:0 0 16px;padding:9px 15px;border:1px solid rgba(85,217,232,.3);border-radius:100px;background:rgba(85,217,232,.07);color:#55d9e8;font-size:11px;font-weight:800;letter-spacing:1.3px;text-transform:uppercase}
+#rs h2{margin:0;font-size:clamp(30px,4.2vw,48px);font-weight:850;line-height:1.08;letter-spacing:-1.4px}
+#rs h2 span{color:#55d9e8}
+#rs .rs-quote{margin:18px 0 0;padding:0 0 0 16px;border-left:3px solid #55d9e8;color:#fff;font-size:clamp(18px,1.9vw,21px);font-weight:650;line-height:1.45}
+#rs .rs-text{margin:16px 0 0;color:#d1dce6;font-size:16.5px;line-height:1.65}
+#rs .rs-text strong{color:#fff}
+#rs .rs-alert{margin:22px 0 0;padding:14px 16px;border:1px solid rgba(85,217,232,.28);border-radius:10px;background:rgba(85,217,232,.07);color:#d1dce6;font-size:14.5px;line-height:1.55}
+#rs .rs-alert strong{color:#55d9e8}
+#rs .rs-cta{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:56px;margin:16px 0 0;padding:14px 18px;border-radius:8px;background:#55d9e8;color:#061321;font-size:16px;font-weight:700;letter-spacing:.2px;text-transform:uppercase;text-decoration:none;box-shadow:0 0 0 0 rgba(85,217,232,.5);animation:rsPulse 2.2s infinite}
+#rs .rs-cta svg{width:22px;height:22px;fill:currentColor}
+@keyframes rsPulse{0%{box-shadow:0 0 0 0 rgba(85,217,232,.45)}70%{box-shadow:0 0 0 14px rgba(85,217,232,0)}100%{box-shadow:0 0 0 0 rgba(85,217,232,0)}}
+#rs .rs-cap{margin:10px 0 0;text-align:center;color:#8ea3b6;font-size:13px}
+@media (min-width:860px){#rs{padding:80px 28px}#rs .rs-wrap{grid-template-columns:340px minmax(0,1fr);gap:56px}#rs .rs-photo{max-width:none}#rs .rs-cta{max-width:460px}#rs .rs-cap{text-align:left;max-width:460px}}
+</style>
+<div class="rs-wrap">
+  <div class="rs-photo"><img id="rsImg" alt="" width="800" height="1000"><span class="rs-tag" id="rsTag"></span></div>
+  <div>
+    <div class="rs-eyebrow">Seu filósofo-guia para 2027</div>
+    <h2 id="rsTitle"></h2>
+    <p class="rs-quote" id="rsQuote"></p>
+    <p class="rs-text" id="rsText"></p>
+    <div class="rs-alert"><strong>Última etapa:</strong> entre no grupo oficial do WhatsApp. É por lá que você recebe o link de acesso à Masterclass do dia <strong>15 de dezembro, às 20h</strong>.</div>
+    <a class="rs-cta" id="rsCta" href="__WPP__" target="_blank" rel="noopener noreferrer">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="__WPPICON__"></path></svg>
+      Quero participar gratuitamente
+    </a>
+    <p class="rs-cap">Gratuito · Online e ao vivo · Não precisa saber Filosofia</p>
+  </div>
+</div>
+</section>

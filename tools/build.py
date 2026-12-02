@@ -1,26 +1,25 @@
-import re,os,sys
+# Monta a pagina do quiz (independente). No final, o botao leva para a pagina do Danilo, mantendo as UTMs.
+import os,re,sys
 D=os.path.dirname(os.path.abspath(__file__))
-s=open(os.path.join(D,'original.html'),encoding='utf-8').read()
-tpl=open(os.path.join(D,'tpl/quiz.html'),encoding='utf-8').read()
+tpl=open(os.path.join(D,'tpl/quiz.html'),encoding='utf-8').read().replace('__PV__','https://aprendafilosofia.com.br/filosofia-uma-nova-forma-de-pensar/')
 js=open(os.path.join(D,'tpl/quiz.js'),encoding='utf-8').read()
-# 1) assets locais
-def fix(m):
-    p=m.group(2).replace('%3D','-').replace('%26','-')
-    return m.group(1)+'"'+p[3:]+'"'
-s=re.sub(r'(src=|href=)"(\.\./wp-content/[^"]+)"',fix,s)
-# 1b) VTurb: remove o script que carregava no inicio (WP Rocket dispara no 1o clique); o quiz chama carregarVSL() so na tela final
-n0=s.count('converteai')
-s=re.sub(r'<script type="text/rocketlazyloadscript"[^>]*>\s*var s = document\.createElement\("script"\);\s*s\.src = "https://scripts\.converteai\.net[^<]*</script>','',s)
-assert n0==1 and 'converteai' not in s, 'vturb script nao removido'
-# 2) WhatsApp icon do CTA original para o botao do resultado
-icon=re.search(r'<a class="mc-cta"[^>]*>\s*<svg[^>]*>\s*<path d="([^"]+)"',s).group(1)
-tpl=tpl.replace('__WPP__','https://chat.whatsapp.com/GH9JhZC9cpNHnmuGkJko1T').replace('__WPPICON__',icon)
-# 3) quiz no topo do body; PV original escondida ate o resultado
-m=re.search(r'<body class="',s)
-s=s[:m.end()]+'qz-on '+s[m.end():]
-b=s.find('>',m.end())+1
-s=s[:b]+'\n<style>body.qz-on>.elementor{display:none!important}[hidden]{display:none!important}</style>\n'+tpl+'\n'+s[b:]
-e=s.rfind('</body>')
-s=s[:e]+'<script>\n'+js+'\n</script>\n'+s[e:]
-open(sys.argv[1],'w',encoding='utf-8').write(s)
-print('ok',len(s))
+html='''<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Qual filósofo vai guiar o seu 2027? | Aprenda Filosofia</title>
+<meta name="description" content="Responda 6 perguntas rápidas, descubra qual grande filósofo pode guiar o seu 2027 e garanta sua vaga na Masterclass gratuita com o Prof. Danilo Drumond.">
+<meta property="og:title" content="Qual filósofo vai guiar o seu 2027?">
+<meta property="og:description" content="Responda 6 perguntas rápidas e garanta sua vaga na Masterclass gratuita e ao vivo com o Prof. Danilo Drumond. 15/12, às 20h.">
+<meta property="og:image" content="https://aprendafilosofia.com.br/wp-content/uploads/2026/12/kant.png">
+<meta name="theme-color" content="#061321">
+<link rel="icon" href="img/favicon.png">
+<link rel="preconnect" href="https://aprendafilosofia.com.br">
+<style>html,body{margin:0;padding:0;background:#061321}body{overflow-x:hidden}[hidden]{display:none!important}img{max-width:100%}</style>
+<!-- Cole aqui o Meta Pixel / GTM. Eventos: quiz_start, quiz_answer, Lead, quiz_result, click_pv -->
+</head>
+<body>
+'''+tpl+'<script>\n'+js+'\n</script>\n</body>\n</html>\n'
+html=re.sub(r'/\*.*?\*/','',html,flags=re.S)
+open(sys.argv[1],'w',encoding='utf-8').write(html);print('ok',len(html))

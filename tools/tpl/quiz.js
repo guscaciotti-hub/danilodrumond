@@ -4,6 +4,7 @@ var SB_KEY="sb_publishable_N4DdqinjzjnMBWsik5qj2A_ksPBX9Av";
 var SB_EV="https://gmycqvvvglexbtbqkjzi.supabase.co/rest/v1/quiz_filosofia_eventos";
 var SID=(function(){try{var k=sessionStorage.getItem("qz_sid");if(!k){k=(crypto.randomUUID?crypto.randomUUID():String(Date.now())+Math.random().toString(16).slice(2));sessionStorage.setItem("qz_sid",k)}return k}catch(e){return String(Date.now())+Math.random().toString(16).slice(2)}})();
 function ev(nome,passo){try{fetch(SB_EV,{method:"POST",keepalive:true,headers:{"apikey":SB_KEY,"Authorization":"Bearer "+SB_KEY,"Content-Type":"application/json","Prefer":"return=minimal"},body:JSON.stringify({session_id:SID,evento:nome,passo:passo==null?null:passo,utm:utms()})}).catch(function(){})}catch(e){}}
+var PV_URL="https://aprendafilosofia.com.br/filosofia-uma-nova-forma-de-pensar/";
 var IMG="https://aprendafilosofia.com.br/wp-content/uploads/2026/12/";
 
 var P={
@@ -34,7 +35,7 @@ var TOTAL=Q.length+1, step=0, ans=[], stage=document.getElementById("qzStage"),
     bar=document.getElementById("qzBar"), cnt=document.getElementById("qzCount"), back=document.getElementById("qzBack");
 var FOOT='<p class="qz-foot">15 de dezembro · 20h · Online e ao vivo</p>';
 function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
-function track(ev,data){if(ev==="quiz_start")window.__ev&&__ev("quiz_start");if(ev==="quiz_answer")window.__ev&&__ev("quiz_answer",data.question);if(ev==="Lead")window.__ev&&__ev("lead");if(ev==="click_whatsapp")window.__ev&&__ev("click_whatsapp");try{(window.dataLayer=window.dataLayer||[]).push(Object.assign({event:ev},data||{}))}catch(e){}try{if(window.fbq)fbq("trackCustom",ev,data||{})}catch(e){}}
+function track(ev,data){if(ev==="quiz_start")window.__ev&&__ev("quiz_start");if(ev==="quiz_answer")window.__ev&&__ev("quiz_answer",data.question);if(ev==="Lead")window.__ev&&__ev("lead");if(ev==="click_pv")window.__ev&&__ev("click_pv");try{(window.dataLayer=window.dataLayer||[]).push(Object.assign({event:ev},data||{}))}catch(e){}try{if(window.fbq)fbq("trackCustom",ev,data||{})}catch(e){}}
 function prog(){bar.style.width=Math.round(step/TOTAL*100)+"%";cnt.textContent=step<Q.length?("Pergunta "+(step+1)+" de "+Q.length):"Último passo";back.hidden=step===0}
 
 function renderQ(){
@@ -89,10 +90,6 @@ function finish(nome,wpp){
  setTimeout(function(){showResult(nome,r)},1600);
 }
 
-var vslCarregada=false;
-function carregarVSL(){if(vslCarregada)return;vslCarregada=true;
- var s=document.createElement("script");s.src="https://scripts.converteai.net/16f756fb-79a8-443d-b5ae-8a53e19b6f13/players/6b0f8b2997890611dc007362/v4/player.js";s.async=true;document.head.appendChild(s);}
-window.carregarVSL=carregarVSL;
 function showResult(nome,r){
  var p=P[r],first=nome.split(" ")[0];first=first.charAt(0).toUpperCase()+first.slice(1);
  document.getElementById("rsImg").src=IMG+p.img;document.getElementById("rsImg").alt="Retrato de "+p.nome;
@@ -101,10 +98,13 @@ function showResult(nome,r){
  document.getElementById("rsQuote").textContent="“"+p.lic+"”";
  document.getElementById("rsText").innerHTML=esc(p.txt)+" <strong>Na Masterclass, o Prof. Danilo Drumond explica esse ensinamento ao vivo, junto com as lições de outros cinco grandes filósofos.</strong>";
  document.getElementById("qz").hidden=true;
- document.getElementById("rs").hidden=false;document.body.classList.remove("qz-on");carregarVSL();setTimeout(function(){window.dispatchEvent(new Event("scroll"));window.dispatchEvent(new Event("resize"))},50);
+ var cta=document.getElementById("rsCta"),u=new URL(PV_URL),cur=new URLSearchParams(location.search);
+ cur.forEach(function(v,k){u.searchParams.set(k,v)});if(!u.searchParams.get("utm_source"))u.searchParams.set("utm_source","quiz");
+ cta.href=u.toString();
+ document.getElementById("rs").hidden=false;
  window.scrollTo(0,0);track("quiz_result",{resultado:p.nome});
 }
-document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest('a[href*="chat.whatsapp.com"]');if(a)track("click_whatsapp")});
+document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest('#rsCta');if(a)track("click_pv")});
 window.__ev=ev;ev("visita");
 renderQ();
 })();

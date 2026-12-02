@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <title>Painel do Quiz | Aprenda Filosofia</title>
-<link rel="icon" href="../wp-content/uploads/2025/08/favicon-site-150x150.png">
+<link rel="icon" href="../img/favicon.png">
 <style>
 *{box-sizing:border-box}
 :root{--bg:#061321;--card:#0b1d30;--card2:#10253a;--line:rgba(255,255,255,.08);--muted:#9fb1c3;--text:#eef4f9;--accent:#55d9e8;--ok:#5be39b;--warn:#ffc860;--bad:#ff8a8a}
@@ -84,7 +84,7 @@ header p{margin:2px 0 0;color:var(--muted);font-size:13px}
   <header>
     <div><h1>Painel do <span>Quiz</span> · Masterclass 15/12</h1><p id="upd">Carregando…</p></div>
     <div style="display:flex;gap:8px;flex-wrap:wrap">
-      <a class="btn" href="https://aprendafilosofia.com.br/filosofia-uma-nova-forma-de-pensar/" target="_blank" rel="noopener">Ver quiz</a>
+      <a class="btn" href="../" target="_blank" rel="noopener">Ver quiz</a><a class="btn" href="https://aprendafilosofia.com.br/filosofia-uma-nova-forma-de-pensar/" target="_blank" rel="noopener">Ver página</a>
       <button class="btn" id="bRef">Atualizar</button>
       <button class="btn" id="bCsv">Baixar planilha (CSV)</button>
       <button class="btn" id="bOut">Sair</button>
@@ -124,9 +124,9 @@ header p{margin:2px 0 0;color:var(--muted);font-size:13px}
       <input id="fq" placeholder="Buscar por nome ou WhatsApp">
       <select id="fr"><option value="">Todos os resultados</option></select>
       <select id="fs"><option value="">Todos os status</option><option value="novo">Novo</option><option value="contatado">Contatado</option><option value="no_grupo">Está no grupo</option><option value="sem_interesse">Sem interesse</option></select>
-      <select id="fg"><option value="">Clicou no grupo?</option><option value="1">Clicou</option><option value="0">Não clicou</option></select>
+      <select id="fg"><option value="">Foi para a página?</option><option value="1">Foi</option><option value="0">Não foi</option></select>
     </div>
-    <div class="scroll"><table class="tbl"><thead><tr><th>Data</th><th>Nome</th><th>WhatsApp</th><th class="hide-m">Resultado</th><th class="hide-m">Clicou no grupo</th><th>Status</th><th></th></tr></thead><tbody id="tb"></tbody></table></div>
+    <div class="scroll"><table class="tbl"><thead><tr><th>Data</th><th>Nome</th><th>WhatsApp</th><th class="hide-m">Resultado</th><th class="hide-m">Foi para a página</th><th>Status</th><th></th></tr></thead><tbody id="tb"></tbody></table></div>
     <p class="hint" id="cnt"></p>
   </div>
 </div>
@@ -170,11 +170,11 @@ function render(){
  $("kpis").innerHTML=[
   [L.length,"Leads no total"],[hoje,"Leads hoje"],[ult,"Últimas 24 horas"],
   [vis,"Visitas na página"],[conv+"%","Visita → lead"],
-  [(L.length?Math.round(cg/L.length*100):0)+"%","Leads que clicaram no grupo ("+cg+")"]
+  [(L.length?Math.round(cg/L.length*100):0)+"%","Leads que foram para a página ("+cg+")"]
  ].map(function(k){return'<div class="card kpi"><b>'+k[0]+'</b><span>'+k[1]+'</span></div>'}).join("");
  var fun=[["Visitaram a página",vis],["Começaram o quiz",ini]];
  for(var i=1;i<=6;i++)fun.push(["Responderam a pergunta "+i,fv("quiz_answer",i)]);
- fun.push(["Deixaram nome e WhatsApp",Math.max(fv("lead"),0)]);fun.push(["Clicaram no grupo do WhatsApp",fv("click_whatsapp")]);
+ fun.push(["Deixaram nome e WhatsApp",Math.max(fv("lead"),0)]);fun.push(["Clicaram para a página do Danilo",fv("click_pv")]);
  bars("funil",fun,vis||1);
  // dias
  var dm={};L.forEach(function(l){var d=new Date(l.created_at);var k=d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");dm[k]=(dm[k]||0)+1});
@@ -202,7 +202,7 @@ function filtered(){var q=$("fq").value.trim().toLowerCase(),qd=q.replace(/\D/g,
   if(r&&l.resultado!==r)return false;if(s&&(l.status||"novo")!==s)return false;if(g&&(!!l.clicou_grupo)!==(g==="1"))return false;return true})}
 function table(){var L=filtered();
  $("tb").innerHTML=L.length?L.map(function(l){var first=(l.nome||"").split(" ")[0];
-  var msg="Olá, "+first+"! Aqui é da Aprenda Filosofia. Vi que você fez o quiz da Masterclass com o Prof. Danilo Drumond (15/12, às 20h). Já entrou no grupo do WhatsApp? É por lá que enviamos o link da aula: https://chat.whatsapp.com/GH9JhZC9cpNHnmuGkJko1T";
+  var msg="Olá, "+first+"! Aqui é da Aprenda Filosofia. Vi que você fez o quiz da Masterclass com o Prof. Danilo Drumond (15/12, às 20h). A aula é gratuita e ao vivo. Garanta sua vaga e entre no grupo por aqui: https://aprendafilosofia.com.br/filosofia-uma-nova-forma-de-pensar/";
   var st=l.status||"novo";
   return'<tr><td class="muted" style="white-space:nowrap">'+fmt(l.created_at)+'</td><td><b>'+esc(l.nome)+'</b></td>'+
   '<td><a class="wa" target="_blank" rel="noopener" href="https://wa.me/'+wpp(l.whatsapp)+'?text='+encodeURIComponent(msg)+'">'+esc(wfmt(l.whatsapp))+'</a></td>'+
@@ -221,7 +221,7 @@ $("tb").addEventListener("change",function(e){var t=e.target;if(t.dataset.id){t.
 $("tb").addEventListener("click",function(e){var id=e.target.dataset&&e.target.dataset.det;if(id){var r=$("d"+id);r.hidden=!r.hidden}});
 ["fq","fr","fs","fg"].forEach(function(i){$(i).addEventListener("input",table)});
 $("bCsv").onclick=function(){var L=filtered(),qs=[];(DATA.leads||[]).forEach(function(l){(l.respostas||[]).forEach(function(r,i){qs[i]=qs[i]||r.pergunta})});
- var head=["data","nome","whatsapp","resultado","clicou_grupo","status","nota","utm_source","utm_campaign","utm_content"].concat(qs);
+ var head=["data","nome","whatsapp","resultado","foi_para_pagina","status","nota","utm_source","utm_campaign","utm_content"].concat(qs);
  var rows=L.map(function(l){return[fmt(l.created_at),l.nome,wfmt(l.whatsapp),l.resultado,l.clicou_grupo?"sim":"nao",STATUS[l.status||"novo"],l.nota||"",utm(l,"utm_source")||"",utm(l,"utm_campaign")||"",utm(l,"utm_content")||""].concat(qs.map(function(q,i){return ans(l,i)||""}))});
  var csv="﻿"+[head].concat(rows).map(function(r){return r.map(function(v){return'"'+String(v==null?"":v).replace(/"/g,'""')+'"'}).join(";")}).join("\r\n");
  var a=document.createElement("a");a.href=URL_.createObjectURL(new Blob([csv],{type:"text/csv;charset=utf-8"}));a.download="leads-quiz-masterclass.csv";a.click()};

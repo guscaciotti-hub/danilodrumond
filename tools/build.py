@@ -8,6 +8,10 @@ def fix(m):
     p=m.group(2).replace('%3D','-').replace('%26','-')
     return m.group(1)+'"'+p[3:]+'"'
 s=re.sub(r'(src=|href=)"(\.\./wp-content/[^"]+)"',fix,s)
+# 1b) VTurb: remove o script que carregava no inicio (WP Rocket dispara no 1o clique); o quiz chama carregarVSL() so na tela final
+n0=s.count('converteai')
+s=re.sub(r'<script type="text/rocketlazyloadscript"[^>]*>\s*var s = document\.createElement\("script"\);\s*s\.src = "https://scripts\.converteai\.net[^<]*</script>','',s)
+assert n0==1 and 'converteai' not in s, 'vturb script nao removido'
 # 2) WhatsApp icon do CTA original para o botao do resultado
 icon=re.search(r'<a class="mc-cta"[^>]*>\s*<svg[^>]*>\s*<path d="([^"]+)"',s).group(1)
 tpl=tpl.replace('__WPP__','https://chat.whatsapp.com/GH9JhZC9cpNHnmuGkJko1T').replace('__WPPICON__',icon)
